@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>六境挖宝探险</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-shell">
+        <header>
+            <h1>🏴‍☠️ 六境挖宝探险</h1>
+            <p>投入代币，翻越障碍，收集碎片破解六张神秘地图！</p>
+        </header>
+
+        <section class="stats-row">
+            <div class="stat">
+                <p class="label">当前地图</p>
+                <p class="value" id="map-progress">1 / 6</p>
+            </div>
+            <div class="stat">
+                <p class="label">代币</p>
+                <p class="value" id="token-count">100</p>
+            </div>
+            <div class="stat">
+                <p class="label">宝藏碎片</p>
+                <p class="value" id="treasure-count">0 / 3</p>
+            </div>
+            <div class="stat">
+                <p class="label">金币</p>
+                <p class="value" id="coin-count">0</p>
+            </div>
+        </section>
+
+        <div id="toast" class="message info"></div>
+
+        <div id="grid" class="map-grid"></div>
+
+        <section class="controls">
+            <button id="dig-btn" class="primary" onclick="game.startDig()">挖掘格子（消耗1代币）</button>
+            <button class="secondary" onclick="game.resetGame()">重新开局</button>
+        </section>
+
+        <section class="inventory">
+            <h3>🎒 道具背包</h3>
+            <div class="inventory-list">
+                <div class="inv-item"><span class="emoji">📡</span><span class="label">雷达</span><span class="count" id="radar-count">0</span></div>
+                <div class="inv-item"><span class="emoji">💣</span><span class="label">炸弹</span><span class="count" id="bomb-count">0</span></div>
+                <div class="inv-item"><span class="emoji">⛏️</span><span class="label">金铲子</span><span class="count" id="shovel-count">0</span></div>
+                <div class="inv-item"><span class="emoji">🚀</span><span class="label">窜天猴</span><span class="count" id="rocket-count">0</span></div>
+            </div>
+        </section>
+
+        <section class="legend">
+            <h4>📘 图例提示</h4>
+            <div class="legend-grid">
+                <div class="legend-item">💎 宝藏碎片</div>
+                <div class="legend-item">💰 10金币</div>
+                <div class="legend-item">🪨 障碍物（需两次挖掘）</div>
+                <div class="legend-item">📡 雷达：扫描3×3</div>
+                <div class="legend-item">💣 炸弹：炸开3×3并穿透障碍</div>
+                <div class="legend-item">⛏️ 金铲子：友情挖宝（占位）</div>
+                <div class="legend-item">🚀 窜天猴：随机穿透炸开1格</div>
+                <div class="legend-item">⬜ 空格子</div>
+            </div>
+        </section>
+    </div>
+
+    <div class="modal" id="result-modal">
+        <div class="modal-card">
+            <h2 id="modal-title">通关成功！</h2>
+            <p id="modal-text">你已集齐3块碎片，准备下一关！</p>
+            <button class="primary" id="modal-action">继续冒险</button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
+
